@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unrolling Medinipur — Oral Tradition to Digital Archive</title>
+<meta name="description" content="An audio-visual, community-curated digital archive of Gajan ritual performance and Patachitra scroll storytelling in Paschim Medinipur, West Bengal.">
+
+<!-- Fonts: characterful display serif + humanist sans + archival mono, with system fallbacks -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2314213D'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%23E3A530' stroke-width='6'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ ENTRY GATE ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate__scrollwrap">
+    <svg class="gate__border" viewBox="0 0 600 6" preserveAspectRatio="none" aria-hidden="true">
+      <use href="#alpona-strip"></use>
+    </svg>
+    <p class="gate__eyebrow">পশ্চিম মেদিনীপুর &nbsp;·&nbsp; Paschim Medinipur</p>
+    <h1 id="gate-title" class="gate__title">Before you unroll this scroll&hellip;</h1>
+    <p class="gate__copy">Somewhere in Naya village, a patua is grinding turmeric into pigment. Somewhere in Rahatpur, a devotee is fasting before the fire of Gajan. This site is a small, careful attempt to carry their voices &mdash; not replace them.</p>
+
+    <button class="gate__check" id="gateCheck" type="button" aria-pressed="false">
+      <span class="gate__box" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="gate__tick"><path d="M4 12.5L9.5 18L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="gate__label" id="gateLabel">Are you genuinely curious about Medinipur&rsquo;s living heritage?</span>
+    </button>
+
+    <p class="gate__hint" id="gateHint">tap the seal to step into the village</p>
+  </div>
+</div>
+
+<!-- ============ SVG DEFS (shared, reused everywhere — no external image files) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="alpona-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="1.6" fill="currentColor"/>
+    </pattern>
+    <g id="alpona-strip">
+      <rect width="600" height="6" fill="none"/>
+      <path d="M0 3 Q 15 0 30 3 T 60 3 T 90 3 T 120 3 T 150 3 T 180 3 T 210 3 T 240 3 T 270 3 T 300 3 T 330 3 T 360 3 T 390 3 T 420 3 T 450 3 T 480 3 T 510 3 T 540 3 T 570 3 T 600 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </g>
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-.5-2-1-2 1 3-1 4-1 6a2 2 0 0 1-4 0c0-5 4-6 3-12Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-dhak" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M5 6v9c0 1.7 3.1 3 7 3s7-1.3 7-3V6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <ellipse cx="12" cy="15" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="icon-scroll" viewBox="0 0 24 24">
+      <circle cx="4" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="20" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M6.2 12H17.8" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="icon-node" viewBox="0 0 24 24">
+      <path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ SITE ============ -->
+<div id="site" class="site" aria-hidden="true">
+
+  <!-- progress scroll-rod -->
+  <div class="scrollrod" aria-hidden="true">
+    <div class="scrollrod__track">
+      <div class="scrollrod__fill" id="scrollFill"></div>
+    </div>
+    <span class="scrollrod__dowel scrollrod__dowel--top"></span>
+    <span class="scrollrod__dowel scrollrod__dowel--bottom"></span>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="siteNav">
+    <a href="#top" class="nav__mark">Unrolling <span>Medinipur</span></a>
+    <button class="nav__burger" id="navBurger" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#story" data-nav>The Study</a>
+      <a href="#patachitra" data-nav>Patachitra</a>
+      <a href="#gajan" data-nav>Gajan</a>
+      <a href="#voices" data-nav>Voices</a>
+      <a href="#archive" data-nav>Archive &amp; Ethics</a>
+      <a href="#map" data-nav>Places</a>
+      <a href="#models" data-nav>Living Models</a>
+      <a href="#biblio" data-nav>Bibliography</a>
+      <a href="#team" data-nav>Team</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <canvas id="emberCanvas" class="hero__embers" aria-hidden="true"></canvas>
+
+    <div class="hero__inner">
+      <p class="eyebrow">Disha Pramanik &amp; Simanta Nandi &nbsp;·&nbsp; Digital Humanities &amp; Social Sciences, IIT Dhanbad</p>
+      <h1 class="hero__title">
+        <span class="hero__line">From Oral Tradition</span>
+        <span class="hero__line hero__line--accent">to Digital Archive</span>
+      </h1>
+      <p class="hero__sub">Audio-visual storytelling and cultural memory in Paschim Medinipur — where the scroll-songs of Patachitra and the fire-rites of Gajan are still being lived, not just recorded.</p>
+
+      <div class="hero__scrollart" aria-hidden="true">
+        <svg viewBox="0 0 900 220" class="hero__scrollsvg">
+          <rect x="40" y="30" width="820" height="160" rx="4" fill="#F3EAD3" class="scrollart__cloth"/>
+          <rect x="40" y="30" width="820" height="160" rx="4" fill="none" stroke="#B04A2F" stroke-width="4"/>
+          <rect x="40" y="30" width="820" height="6" fill="#B04A2F"/>
+          <rect x="40" y="184" width="820" height="6" fill="#B04A2F"/>
+          <g class="scrollart__panels" fill="none" stroke="#14213D" stroke-width="2">
+            <g class="panel p1">
+              <circle cx="130" cy="110" r="34" fill="#E3A530" opacity="0.85"/>
+              <path d="M100 110a30 30 0 0 1 60 0" />
+            </g>
+            <g class="panel p2">
+              <path d="M290 150 L320 70 L350 150 Z" fill="#B04A2F" opacity="0.85"/>
+            </g>
+            <g class="panel p3">
+              <circle cx="470" cy="110" r="16" fill="#6B8F5C"/>
+              <circle cx="500" cy="130" r="10" fill="#6B8F5C" opacity="0.7"/>
+              <circle cx="445" cy="135" r="8" fill="#6B8F5C" opacity="0.6"/>
+            </g>
+            <g class="panel p4">
+              <rect x="600" y="90" width="40" height="40" fill="#2E4172" opacity="0.85" transform="rotate(45 620 110)"/>
+            </g>
+            <g class="panel p5">
+              <path d="M740 150 Q 770 70 800 150" stroke="#E8623A" stroke-width="4" fill="none"/>
+              <path d="M760 150 Q 780 100 800 150" stroke="#E8623A" stroke-width="3" fill="none" opacity="0.7"/>
+            </g>
+          </g>
+          <circle cx="20" cy="110" r="20" fill="#2E4172" class="scrollart__dowel"/>
+          <circle cx="880" cy="110" r="20" fill="#2E4172" class="scrollart__dowel"/>
+        </svg>
+        <p class="hero__caption">pata khelano — the scroll is unrolled while it is sung. Scroll down to unroll this one.</p>
+      </div>
+
+      <a href="#story" class="hero__cta">Begin the unrolling ↓</a>
+    </div>
+  </section>
+
+  <!-- ============ THE STUDY ============ -->
+  <section class="section section--dark" id="story">
+    <div class="wrap">
+      <p class="eyebrow">Abstract</p>
+      <h2 class="h2">Heritage as something practised, not something framed</h2>
+      <div class="story__grid">
+        <div class="story__lead">
+          <p>Most heritage preservation still imagines a monument: something finished, framed, and fixed behind glass. This study starts elsewhere &mdash; with the living, breathing performative traditions of Paschim Medinipur, where devotional practice, agrarian rhythm, and collective memory are still actively rehearsed every year, not merely remembered.</p>
+          <p>We look closely at two traditions rooted in and around <strong>Naya village, Pingla Block</strong>: the scroll-painting and sung-narrative tradition of <strong>Patachitra</strong>, and the pre-harvest fire ritual of <strong>Gajan</strong>. Both are encountering migration, commercialisation, tourism, and digital circulation at the same time &mdash; and both are finding their own ways through it.</p>
+          <p>Our argument: a digital humanities approach &mdash; done as community-curated archiving, GIS mapping of ritual and sacred space, and audio-visual oral history &mdash; offers an ethically defensible, dynamic alternative to freezing tradition into a record. Local practitioners, performers, and patua artists are treated as <strong>co-archivists</strong>, not as passive subjects of representation.</p>
+        </div>
+        <aside class="story__facts">
+          <div class="fact">
+            <span class="fact__num">4</span>
+            <span class="fact__label">repository types this study proposes: ethnographic, metadata-cataloguing, community-curated, and performance-based archives</span>
+          </div>
+          <div class="fact">
+            <span class="fact__num">176</span>
+            <span class="fact__label">households in Naya village, all surnamed Chitrakar &mdash; &ldquo;artist&rdquo; &mdash; and all practising patachitra</span>
+          </div>
+          <div class="fact">
+            <span class="fact__num">2018</span>
+            <span class="fact__label">the year Bengal Patachitra received a Geographical Indication tag &mdash; a recognition with its own quiet politics</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="keywords" role="list" aria-label="Keywords">
+        <span role="listitem">Digital Humanities</span><span role="listitem">Paschim Medinipur</span><span role="listitem">Community-led Archiving</span><span role="listitem">Patachitra &amp; Gajan</span><span role="listitem">Audio-Visual Storytelling</span><span role="listitem">Oral Traditions</span><span role="listitem">Digital Preservation</span><span role="listitem">Bengali Digital Culture</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PATACHITRA — light "scroll cloth" panel ============ -->
+  <section class="section section--parchment" id="patachitra">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Naya village, Pingla Block</p>
+      <h2 class="h2 h2--dark">Patachitra: painting that is also a song</h2>
+      <p class="section__intro">Patachitra &mdash; from <em>patta</em> (cloth) and <em>chitra</em> (picture) &mdash; is a scroll narrative sung by its own painter. Long before television, the patuas of Bengal walked from village to village unfurling painted panels while singing the story they depicted: an audio-visual medium centuries old.</p>
+
+      <div class="pigments">
+        <p class="pigments__label">The palette is the land itself &mdash; tap a pigment.</p>
+        <div class="pigments__row" id="pigmentRow">
+          <button class="pig" style="--sw:#B33A2E" data-name="Red" data-source="Pomegranate rind, lac insect, and red earth (soil)">Red</button>
+          <button class="pig" style="--sw:#E3A530" data-name="Yellow" data-source="Turmeric and marigold flowers">Yellow</button>
+          <button class="pig" style="--sw:#5C7A4B" data-name="Green" data-source="Kundri (ivy gourd) leaves, spinach leaves, Sagun leaves">Green</button>
+          <button class="pig" style="--sw:#3A5A9C" data-name="Blue" data-source="Indigo plant, and the aparajita (Asian pigeonwings) flower">Blue</button>
+          <button class="pig" style="--sw:#6B4A32" data-name="Brown" data-source="Lotkon (Baccaurea motleyana) and Bel fruit (Bengal quince)">Brown</button>
+          <button class="pig" style="--sw:#211A16" data-name="Black" data-source="Soot and lampblack">Black</button>
+          <button class="pig" style="--sw:#F3EAD3" data-name="White" data-source="Conch shell powder, chalk, and rice">White</button>
+        </div>
+        <p class="pigments__reveal" id="pigmentReveal">Every colour on a scroll was, until recently, grown, ground, or gathered within walking distance of the artist who used it.</p>
+      </div>
+
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>&ldquo;In the old days when there was no television, my grandfather would go from village to village and perform. They would give us clothes or rice as payment.&rdquo;</p>
+          <cite>Khadu Chitrakar, veteran patua &mdash; <a href="https://frontline.thehindu.com/arts-and-culture/patachitra-artists-west-bengal-naya-paschim-medinipur-patuas-ancient-tradition-scroll-painting-song-dance/article69175244.ece" target="_blank" rel="noopener">Frontline, 2025</a></cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>&ldquo;I have never thought of claiming any work I have done as my own. I am fine as long as I can continue to create.&rdquo;</p>
+          <cite>Saramuddin Chitrakar, on why many patuas never sign a patachitra &mdash; <a href="https://frontline.thehindu.com/arts-and-culture/patachitra-artists-west-bengal-naya-paschim-medinipur-patuas-ancient-tradition-scroll-painting-song-dance/article69175244.ece" target="_blank" rel="noopener">Frontline, 2025</a></cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>&ldquo;For us, this is our identity. We went to many places and countries and people easily identify that we are from Pingla&hellip; we are from the house of Chitrakars.&rdquo;</p>
+          <cite>Mamoni Chitrakar, Naya Pingla &mdash; field interview, July 2024</cite>
+        </blockquote>
+      </div>
+
+      <div class="songnote">
+        <h3>Patar Gaan &mdash; the song is part of the painting</h3>
+        <p><strong>Pata khelano</strong> (playing the scroll) is not decoration on top of the singing &mdash; it is the performance. The artist unrolls each panel in sequence exactly as the matching verse is sung, so the visual and the auditory move together, choreographed. It is why a patachitra photographed alone, as a flat image on a feed, is only half the artefact.</p>
+        <p class="songnote__small">Documented songs from the field include verses on planting trees for a sustainable future (Shiuli Chitrakar), the devotional bond of Radha and Krishna (Ruksana Chitrakar), and the riverine ecology of Bengal narrated through personified fish at a wedding (Sabera Chitrakar). Each carries ecological knowledge, caste allegory, or devotional theology inside what looks, at first, like a folk tune.</p>
+      </div>
+
+      <div class="video-embed">
+        <div class="video-embed__frame">
+          <iframe src="https://www.youtube.com/embed/pjb4GjsIHVE" title="Patachitra scroll painting documentary" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="video-embed__cap">Field footage referenced in the study&rsquo;s evidence base &mdash; watch on YouTube.</p>
+      </div>
+
+      <div class="tension">
+        <h3>The tension we don&rsquo;t smooth over</h3>
+        <p>Tourism and the market have kept patachitra alive &mdash; teapots, coasters, and trays sell where large mythological scrolls now struggle to fit inside smaller modern houses. But diversification also means commercial paints alongside natural pigment, and paintings sold as standalone objects with the singing stripped away. The GI tag of 2018 recognised the craft &mdash; and also standardised it. Our archiving model tries to hold both truths rather than resolve them into a single clean story.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAJAN — dark, ember canvas ============ -->
+  <section class="section section--night" id="gajan">
+    <canvas id="gajanEmbers" class="section__embers" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow">Rahatpur &middot; Anandapur &middot; Ramjibonpur &middot; Kheerpai</p>
+      <h2 class="h2">Gajan: a pre-harvest festival of fire, fast, and endurance</h2>
+      <p class="section__intro">Gajan is a Shaiva festival of the hot, dry Rarh region, observed mainly by lower-caste Bengali Hindu communities ahead of the harvest. Its rites &mdash; hook-swinging, fire-walking, tongue-piercing, ritual fasting &mdash; are embodied knowledge that no photograph fully holds. Diana Taylor calls this the difference between the <em>archive</em> and the <em>repertoire</em>: the document versus the enacted, transmitted, felt performance.</p>
+
+      <div class="rituals">
+        <div class="ritual-card"><svg class="ritual-card__icon"><use href="#icon-flame"/></svg><h4>Fire &amp; Endurance</h4><p>Agni Pariksha (fire-walking), Ban Phora, Phul Kanta, hook-swinging, tongue-piercing &mdash; rites that mark the ascetic&rsquo;s body as the site of devotion.</p></div>
+        <div class="ritual-card"><svg class="ritual-card__icon"><use href="#icon-dhak"/></svg><h4>Music &amp; Procession</h4><p>The dhak and kansi lead flag rituals (Lal Dwaja, Shwet Dwaja) and processions through Charak, closing with a communal mach-bhat feast.</p></div>
+        <div class="ritual-card"><svg class="ritual-card__icon"><use href="#icon-scroll"/></svg><h4>Fast &amp; Vow</h4><p>Hobishya (restricted eating), Gotro Porityaj, Dandi Kata &mdash; disciplines undertaken sometimes for a single season, sometimes for decades.</p></div>
+      </div>
+
+      <div class="informants">
+        <h3>Five people who let us listen</h3>
+        <p class="informants__note">Names and details as recorded in the field questionnaire, shared here with the dignity the informants gave their own testimony. Read the full <a href="#biblio">ethnographic protocol</a> below.</p>
+        <div class="info-grid">
+          <article class="info-card">
+            <h4>Dipak Kr Pramanik <span>· 59</span></h4>
+            <p class="info-card__role">Diaspora member, lifelong observer &middot; Rahatpur</p>
+            <p>Passively involved with Gajan since childhood. Documented: hook-swinging, body piercing, fire-walking, processions, fasting, the closing Charak rites.</p>
+            <p class="info-card__theme">Faith &amp; devotion &middot; pain &amp; sacrifice &middot; generational difference</p>
+          </article>
+          <article class="info-card">
+            <h4>ManjuLata Pramanik <span>· 70</span></h4>
+            <p class="info-card__role">Direct ritual participant, ~50 years &middot; Rahatpur → Durgapur</p>
+            <p>Active since marriage. Documented: Gotro Porityaj, Dandi Kata, dhak &amp; kansi music, tongue-piercing, fire-walking, fasting on jol dhala day.</p>
+            <p class="info-card__theme">Ritually active &middot; returning devotee &middot; community custodian</p>
+          </article>
+          <article class="info-card">
+            <h4>Soumen Chakrabarty <span>· 40</span></h4>
+            <p class="info-card__role">Priest, 20 years&rsquo; active involvement &middot; Anandapur</p>
+            <p>Officiates flag rituals, Shiva Puja, ascetic rites, endurance rites, and the closing mantra. Holds ritual authority and sacred knowledge within the village.</p>
+            <p class="info-card__theme">Ritual authority &middot; tradition preservation &middot; Shiva worship</p>
+          </article>
+          <article class="info-card">
+            <h4>Ankan Karmakar <span>· 24</span></h4>
+            <p class="info-card__role">Student, observer &middot; Ramjibonpur, Kheerpai</p>
+            <p>5 years&rsquo; involvement as a passive, culturally-critical observer of Ban Phora, Agun Jhap, Rat and Din Gajan.</p>
+            <p class="info-card__theme">Heritage-aware &middot; progressive traditionalist</p>
+          </article>
+          <article class="info-card">
+            <h4>Nirmal Pramanik <span>· 45</span></h4>
+            <p class="info-card__role">Performer, three-time Gajan &ldquo;saint&rdquo; &middot; Rahatpur</p>
+            <p>Undertakes ritual purification, ascetic discipline, and dietary restriction as festival preparation each of the three years he has taken the role.</p>
+            <p class="info-card__theme">Tradition bearer &middot; community leader &middot; ascetic practitioner</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOICES / oral history methodology ============ -->
+  <section class="section section--dark" id="voices">
+    <div class="wrap">
+      <p class="eyebrow">Method</p>
+      <h2 class="h2">Listening before archiving</h2>
+      <p class="section__intro">Every recording in this project began with the same ethnographic questionnaire &mdash; not to extract data, but to let each informant define, in their own words, what deserves to be kept.</p>
+
+      <div class="accordion" id="questionnaire">
+        <button class="accordion__head" data-acc>
+          <span>A &middot; Participant Information</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>Name (optional), age, gender, village/locality, occupation</li><li>Role in Gajan &mdash; performer, organiser, devotee, musician, priest, artisan</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>B &middot; History &amp; Cultural Memory</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>How long have you been associated with Gajan?</li><li>What stories, myths, or local histories surround it here?</li><li>Have the traditions changed over time &mdash; and how?</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>C &middot; Performance &amp; Participation</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>What activities do you perform during Gajan?</li><li>Who participates &mdash; men, women, children, elders?</li><li>How is knowledge transferred across generations?</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>D &middot; Community &amp; Heritage</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>What does Gajan mean to your community?</li><li>What is most important to preserve &mdash; and why?</li><li>Has participation among the young declined?</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>E &middot; Digital Documentation</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>Are photographs, video, or audio of Gajan being collected already?</li><li>Who should manage these archives &mdash; government, researchers, or the community itself?</li><li>Should community members control access to their own records?</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>F &middot; Community-Curated Heritage</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>Would you contribute songs, stories, or performances to a digital archive?</li><li>How can practitioners become active co-archivists, not subjects?</li><li>What support would help preserve this for future generations?</li></ul>
+        </div>
+
+        <button class="accordion__head" data-acc>
+          <span>G &middot; Final Reflections</span><span class="accordion__chev">+</span>
+        </button>
+        <div class="accordion__body">
+          <ul><li>What would you want future generations to know about Gajan?</li><li>Any songs, stories, or memories to share for the archive?</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARCHIVE & ETHICS ============ -->
+  <section class="section section--parchment" id="archive">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Method &amp; Ethics</p>
+      <h2 class="h2 h2--dark">Four kinds of archive, one co-archivist model</h2>
+      <p class="section__intro">Heritage documentation is treated here as four overlapping repository types &mdash; each with a different relationship to time, authority, and the people whose lives are being recorded.</p>
+
+      <div class="tabs" id="repoTabs">
+        <div class="tabs__nav" role="tablist">
+          <button class="tabs__btn is-active" data-tab="t1" role="tab" aria-selected="true">Ethnographic</button>
+          <button class="tabs__btn" data-tab="t2" role="tab" aria-selected="false">Metadata-cataloguing</button>
+          <button class="tabs__btn" data-tab="t3" role="tab" aria-selected="false">Community-curated</button>
+          <button class="tabs__btn" data-tab="t4" role="tab" aria-selected="false">Performance-based</button>
+        </div>
+        <div class="tabs__panel is-active" id="t1">Fieldwork-driven documentation &mdash; interviews, participant observation, questionnaires &mdash; that records heritage as it is practised, in context, with the ambiguity intact.</div>
+        <div class="tabs__panel" id="t2">Structured description using standards like Dublin Core, CIDOC-CRM, and the Europeana Data Model, so records remain findable, citable, and interoperable long after the fieldwork ends.</div>
+        <div class="tabs__panel" id="t3">Practitioners, patuas, and performers hold editorial authority over what is shown, how it is credited, and who may access it &mdash; modelled on Michelle Caswell&rsquo;s five principles of community archives and Isto Huvila&rsquo;s participatory archive.</div>
+        <div class="tabs__panel" id="t4">Recording heritage as an unfolding process rather than a frozen record &mdash; gesture, voice, seasonal variation, and intergenerational transmission kept legible, following Diana Taylor&rsquo;s archive/repertoire distinction.</div>
+      </div>
+
+      <div class="principle-block">
+        <h3>Why the technical choices matter as much as the ethical ones</h3>
+        <p>Most digital humanities projects die quietly &mdash; a database goes offline, a grant ends, a boutique framework stops being maintained. This site takes its build philosophy from the <a href="https://endings.uvic.ca/principles.html" target="_blank" rel="noopener">Endings Project</a> at the University of Victoria: a static site with <strong>no server-side dependency</strong>, built only from HTML5, CSS, and JavaScript, with data included alongside the product so it can be repurposed by anyone, long after any single grant cycle.</p>
+        <div class="principle-grid">
+          <div class="pblock"><span class="pblock__n">Data</span>Stored in open, processable formats &mdash; not locked into one vendor&rsquo;s database.</div>
+          <div class="pblock"><span class="pblock__n">Products</span>No frameworks, no external services, no query strings &mdash; every page works on its own.</div>
+          <div class="pblock"><span class="pblock__n">Redundancy</span>Massive redundancy over efficiency: durability matters more than a clever build step.</div>
+          <div class="pblock"><span class="pblock__n">Release</span>Periodic, dated releases with clear citation instructions &mdash; like editions of a printed book.</div>
+        </div>
+      </div>
+
+      <div class="tension">
+        <h3>Who gets to say what &ldquo;authentic&rdquo; means?</h3>
+        <p>Laurajane Smith&rsquo;s <em>Authorized Heritage Discourse</em> names the risk directly: heritage-as-list-making tends to fossilise exactly the practices it claims to save. POT Maya&rsquo;s own 2019 bilingual signage &mdash; asking visitors to credit the artist and village and tag their village when posting to social media &mdash; is a rare example of a community writing its own attribution protocol, rather than having one written for it. That small act of self-authorship is closer to what this project is trying to scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP / PLACES ============ -->
+  <section class="section section--night" id="map">
+    <div class="wrap">
+      <p class="eyebrow">Deep Mapping</p>
+      <h2 class="h2">Sacred and creative space is not evenly spread</h2>
+      <p class="section__intro">A GIS layer alone flattens ritual space into coordinates. Following <em>The Spatial Humanities</em> (Bodenhamer, Corrigan &amp; Harris) and its idea of &ldquo;deep mapping,&rdquo; this project treats location as narrative &mdash; layered with memory, season, and who is allowed to stand where. Below is a stylised field-sketch, not a GPS export.</p>
+
+      <div class="fieldmap">
+        <svg viewBox="0 0 800 420" class="fieldmap__svg" role="img" aria-label="Stylised field map of villages studied in Paschim Medinipur">
+          <path d="M40 340 C120 300 180 380 260 340 S420 260 520 300 S680 260 760 300" fill="none" stroke="#3A5A9C" stroke-width="6" opacity="0.55"/>
+          <text x="360" y="330" class="fieldmap__river">Kansai / local river system</text>
+
+          <g class="fieldmap__pin" data-place="Naya (Pingla Block)" data-desc="Patua Gram &mdash; 176 Chitrakar households; Patachitra Mela every December; the Chitrataru cooperative.">
+            <circle cx="180" cy="150" r="9"/><text x="180" y="130">Naya</text>
+          </g>
+          <g class="fieldmap__pin" data-place="Rahatpur" data-desc="Home village of three Gajan informants; hook-swinging, fire-walking, tongue-piercing rites documented here.">
+            <circle cx="360" cy="110" r="9"/><text x="360" y="90">Rahatpur</text>
+          </g>
+          <g class="fieldmap__pin" data-place="Anandapur" data-desc="Site of priestly Gajan practice &mdash; flag rituals, Shiva Puja, closing mantra.">
+            <circle cx="520" cy="160" r="9"/><text x="520" y="140">Anandapur</text>
+          </g>
+          <g class="fieldmap__pin" data-place="Ramjibonpur &amp; Kheerpai" data-desc="Ban Phora, Agun Jhap, Rat &amp; Din Gajan &mdash; observed and documented by a young resident-scholar.">
+            <circle cx="650" cy="230" r="9"/><text x="650" y="210">Ramjibonpur</text>
+          </g>
+          <g class="fieldmap__pin" data-place="Pingla Block" data-desc="Administrative block containing Naya; roughly 36 patua families and 300 artists across the block.">
+            <circle cx="230" cy="260" r="9"/><text x="230" y="286">Pingla</text>
+          </g>
+        </svg>
+        <div class="fieldmap__tooltip" id="mapTip" hidden>
+          <h5 id="mapTipTitle"></h5>
+          <p id="mapTipDesc"></p>
+        </div>
+        <p class="fieldmap__hint">tap a place-mark</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVING MODELS ============ -->
+  <section class="section section--dark" id="models">
+    <div class="wrap">
+      <p class="eyebrow">Positioning</p>
+      <h2 class="h2">We are not the first to try this &mdash; and that&rsquo;s useful</h2>
+      <p class="section__intro">A working version of much of this already exists. Naming that honestly, and being precise about where this project differs, is part of the method.</p>
+
+      <div class="models-grid">
+        <article class="model-card">
+          <h4>bengalpatachitra.com <span>Contact Base / banglanatak.com</span></h4>
+          <p>A patua family tree, artist contacts, an art code, bibliography, and colour chart. Runs POT Maya since 2010, with UNESCO 2003-Convention advisory status. Our closest working comparator.</p>
+        </article>
+        <article class="model-card">
+          <h4>Sahapedia</h4>
+          <p>Oral history, a Creative-Commons library, built-heritage documentation, and a cultural mapping project &mdash; a genuine middle path between scholarly and community contribution. Our strongest methodological model.</p>
+        </article>
+        <article class="model-card">
+          <h4>Bichitra <span>Jadavpur University</span></h4>
+          <p>An integrated Tagore variorum &mdash; manuscripts, print, and periodicals. The flagship Bengali metadata-cataloguing project, and a natural institutional comparator.</p>
+        </article>
+        <article class="model-card">
+          <h4>SAADA <span>South Asian American Digital Archive</span></h4>
+          <p>Michelle Caswell&rsquo;s gold-standard post-custodial community archive &mdash; the theoretical anchor for treating contributors as co-archivists rather than subjects.</p>
+        </article>
+        <article class="model-card">
+          <h4>Mukurtu CMS</h4>
+          <p>A grassroots content-management platform built for granular cultural access protocols &mdash; the software model that matches this project&rsquo;s stated ethics of consent and control.</p>
+        </article>
+        <article class="model-card">
+          <h4>Pad.ma &amp; The 1947 Partition Archive</h4>
+          <p>Indian precedents for annotated, timestamped video and crowdsourced oral history at scale &mdash; the audio-visual and participatory methods this project borrows from directly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BIBLIOGRAPHY ============ -->
+  <section class="section section--parchment" id="biblio">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Working Bibliography</p>
+      <h2 class="h2 h2--dark">Selected sources, by thread</h2>
+      <p class="section__intro">Chicago style. A full <code>references.bib</code> accompanies the project for direct import into Zotero or Mendeley.</p>
+
+      <div class="biblio-accordion" id="biblioAcc">
+        <button class="accordion__head" data-acc><span>Patachitra of Naya &mdash; core ethnographic canon</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Korom, Frank J. <em>Village of Painters: Narrative Scrolls from West Bengal.</em> Santa Fe: Museum of New Mexico Press, 2006.</li>
+            <li>Chatterji, Roma. <em>Speaking with Pictures: Folk Art and the Narrative Tradition in India.</em> New Delhi: Routledge, 2012.</li>
+            <li>Chatterji, Roma. &ldquo;Event, Image, Affect: The Tsunami in the Folk Art of Bengal.&rdquo; In <em>Suffering, Art, and Aesthetics</em>, 75&ndash;98. New York: Palgrave Macmillan, 2014.</li>
+            <li>Korom, Frank J. &ldquo;The Medinipur Flood of 1978 in Patua Art: An Emic Perspective.&rdquo; <em>Man in India</em> 99, no. 3&ndash;4 (2019).</li>
+            <li>McCutchion, David J., and Suhrid K. Bhowmik. <em>Patuas and Patua Art in Bengal.</em> Calcutta: Firma KLM, 1999.</li>
+            <li>Mukhopadhyay, Bhaskar. &ldquo;Dream Kitsch &mdash; Folk Art, Indigenous Media and &lsquo;9/11&rsquo;.&rdquo; <em>Journal of Material Culture</em> 13, no. 1 (2008): 5&ndash;34.</li>
+            <li>Bose, Lina, Bidisha Chakraborty, and Jayasree Mukherjee. &ldquo;Embodying Tradition: Patachitra as a Living Art Form.&rdquo; <em>Journal of Creative Communications</em>, OnlineFirst, 2025.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Gajan ritual &mdash; core literature</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Nicholas, Ralph W. <em>Rites of Spring: Gajan in Village Bengal.</em> New Delhi, 2008.</li>
+            <li>Nicholas, Ralph W. <em>Fruits of Worship: Practical Religion in Bengal.</em> New Delhi, 2003.</li>
+            <li>Nicholas, Ralph W. <em>Thirteen Festivals: A Ritual Year in Bengal.</em> New Delhi: Orient BlackSwan, 2018.</li>
+            <li>&ldquo;Dramaturgy of Gajan in Ramjibanpur: Antaja Identity and the Festival.&rdquo; <em>Asian Anthropology</em> (2025). DOI: 10.1080/1683478X.2025.2506178.</li>
+            <li>&ldquo;Gajan: An Overview.&rdquo; Sahapedia. sahapedia.org/gajan-overview.</li>
+            <li>Ferrari, F. M. &ldquo;Playing with Corpses and Worshipping Skulls.&rdquo; <em>South Asia: Journal of South Asian Studies</em> 33, no. 3 (2010): 406&ndash;425.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Critical heritage &amp; archive theory</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Smith, Laurajane. <em>Uses of Heritage.</em> London: Routledge, 2006.</li>
+            <li>Smith, Laurajane, and Natsuko Akagawa, eds. <em>Intangible Heritage.</em> London: Routledge, 2009.</li>
+            <li>UNESCO. <em>Convention for the Safeguarding of the Intangible Cultural Heritage.</em> Paris, 2003.</li>
+            <li>Stoler, Ann Laura. <em>Along the Archival Grain.</em> Princeton University Press, 2009.</li>
+            <li>Trouillot, Michel-Rolph. <em>Silencing the Past.</em> Boston: Beacon Press, 1995.</li>
+            <li>Taylor, Diana. <em>The Archive and the Repertoire.</em> Durham, NC: Duke University Press, 2003.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Community archives &amp; post-custodial theory</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Caswell, Michelle. &ldquo;Community-Centered Collecting.&rdquo; <em>Proceedings of ASIS&amp;T</em> 51, no. 1 (2014): 1&ndash;9.</li>
+            <li>Caswell, Michelle, and Samip Mallick. &ldquo;Collecting the Easily Missed Stories.&rdquo; <em>Archives and Manuscripts</em> 42, no. 1 (2014): 73&ndash;86.</li>
+            <li>Flinn, Andrew. &ldquo;Community Histories, Community Archives.&rdquo; <em>Journal of the Society of Archivists</em> 28, no. 2 (2007): 151&ndash;176.</li>
+            <li>Huvila, Isto. &ldquo;Participatory Archive.&rdquo; <em>Archival Science</em> 8, no. 1 (2008): 15&ndash;36.</li>
+            <li>Cook, Terry. &ldquo;Evidence, Memory, Identity, and Community.&rdquo; <em>Archival Science</em> 13, no. 2&ndash;3 (2013): 95&ndash;120.</li>
+            <li>Bastian, Jeannette A., and Andrew Flinn, eds. <em>Community Archives, Community Spaces.</em> London: Facet Publishing, 2020.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Digital humanities in South Asia &amp; Bengal</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Risam, Roopika. <em>New Digital Worlds: Postcolonial Digital Humanities in Theory, Praxis, and Pedagogy.</em> Northwestern University Press, 2018.</li>
+            <li>Risam, Roopika, and Rahul K. Gairola, eds. <em>South Asian Digital Humanities.</em> Routledge, 2020.</li>
+            <li>Sneha, P. P. <em>Mapping Digital Humanities in India.</em> Bengaluru: Centre for Internet and Society, 2016.</li>
+            <li>School of Cultural Texts and Records, Jadavpur University. <em>Bichitra: Online Tagore Variorum.</em> bichitra.jdvu.ac.in.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Spatial humanities &amp; deep mapping</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>Bodenhamer, David J., John Corrigan, and Trevor M. Harris, eds. <em>The Spatial Humanities: GIS and the Future of Humanities Scholarship.</em> Indiana University Press, 2010.</li>
+            <li>Bodenhamer, David J., John Corrigan, and Trevor M. Harris, eds. <em>Deep Maps and Spatial Narratives.</em> Indiana University Press, 2015.</li>
+            <li>Gregory, Ian N., and Alistair Geddes, eds. <em>Toward Spatial Humanities.</em> Indiana University Press, 2014.</li>
+          </ul>
+        </div>
+
+        <button class="accordion__head" data-acc><span>Living platforms &amp; digital primary sources</span><span class="accordion__chev">+</span></button>
+        <div class="accordion__body">
+          <ul class="biblio-list">
+            <li>banglanatak.com (Contact Base). <em>Bengal Patachitra and POT Maya.</em> bengalpatachitra.com.</li>
+            <li>Sahapedia. sahapedia.org.</li>
+            <li>South Asian American Digital Archive (SAADA). saada.org.</li>
+            <li>Mukurtu CMS. mukurtu.org.</li>
+            <li>Indian Memory Project. indianmemoryproject.com.</li>
+            <li>The 1947 Partition Archive. 1947partitionarchive.org.</li>
+            <li>Pad.ma (Public Access Digital Media Archive). pad.ma.</li>
+            <li>The Endings Project. <a href="https://endings.uvic.ca/index.html" target="_blank" rel="noopener">endings.uvic.ca</a> &mdash; sustainable, static-site principles for digital humanities longevity.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="biblio-note">A few entries drawn from secondary sources are marked <span class="verify">[verify]</span> in the full working document and should be checked against the original before formal submission.</p>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section section--dark" id="team">
+    <div class="wrap">
+      <p class="eyebrow">Researchers</p>
+      <h2 class="h2">Who unrolled this scroll</h2>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-node"/></svg></div>
+          <h4>Disha Pramanik</h4>
+          <p class="team-card__role">MA, Digital Humanities &amp; Social Sciences, IIT Dhanbad</p>
+          <p>Completed an MA in Digital Humanities &amp; Social Sciences at IIT Dhanbad and currently interns at IIT Kharagpur in stylometry analysis. Her work explores city narratives and gendered spatiality using text mining and annotation tools, bringing computational method to interdisciplinary humanities research.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-node"/></svg></div>
+          <h4>Simanta Nandi</h4>
+          <p class="team-card__role">MA 2nd Year, Digital Humanities &amp; Social Sciences, IIT Dhanbad</p>
+          <p>Completed a BA in Comparative Literature from Jadavpur University, specialising in translation through CENTIL. Participated in the UNESCO World Heritage Education Programme at Visva-Bharati and a British Library archival digitisation workshop with ILSR. Published on popular culture and literary reception in Northeast India (Jamia Millia Islamia, 2024); recognised by Oxford University Press in 2021 for literary excellence. Research interests span digital archiving, cultural heritage, AI, and electronic literature.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__wrap">
+      <div>
+        <p class="footer__mark">Unrolling Medinipur</p>
+        <p class="footer__note">A student research project on community-led digital heritage in Paschim Medinipur, West Bengal. Built as a static site &mdash; no server, no database, no dependency you can&rsquo;t inspect &mdash; in the spirit of the <a href="https://endings.uvic.ca/index.html" target="_blank" rel="noopener">Endings Project</a>.</p>
+      </div>
+      <div class="footer__cite">
+        <p class="footer__label">Suggested citation</p>
+        <p class="footer__mono">Pramanik, Disha, and Simanta Nandi. &ldquo;From Oral Tradition to Digital Archive: Audio-Visual Storytelling and Cultural Memory in Paschim Medinipur.&rdquo; Project website, <span id="footYear"></span>.</p>
+      </div>
+    </div>
+    <p class="footer__fine">Released under CC BY 4.0 where applicable to original text. External media belongs to its respective creators and is embedded, not rehosted.</p>
+  </footer>
+
+</div><!-- /#site -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
